@@ -12,6 +12,7 @@ import '../cloud_config.dart';
 import '../services/device_location_service.dart';
 import '../services/draft_repository.dart';
 import '../services/photo_upload_service.dart';
+import 'sensor_demo_page.dart';
 
 class DeviceDemoPage extends StatefulWidget {
   const DeviceDemoPage({super.key});
@@ -201,6 +202,15 @@ class _DeviceDemoPageState extends State<DeviceDemoPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('KosFinder · Device Demo'),
+        actions: [
+          IconButton(
+            tooltip: 'Demo sensor',
+            icon: const Icon(Icons.sensors),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const SensorDemoPage()),
+            ),
+          ),
+        ],
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
